@@ -8,8 +8,8 @@ class Role extends Model
 {
     protected $fillable = ['name'];
 
-    public function users()
+    public function permissions()
     {
-        return $this->belongsToMany(User::class);
+        return $this->belongsToMany(Permission::class);
     }
 }

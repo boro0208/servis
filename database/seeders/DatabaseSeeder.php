@@ -9,8 +9,6 @@ use Illuminate\Database\Seeder;
 
 use Illuminate\Support\Facades\Hash;
 
-use function Laravel\Prompts\info;
-
 class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
@@ -27,8 +25,8 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $adminRole = Role::create(['name' => 'admin']);
-        Role::create(['name' => 'service']);
-        Role::create(['name' => 'client']);
+        Role::create(['name' => 'Service']);
+        Role::create(['name' => 'Client']);
 
         $user->roles()->attach($adminRole->id);
     }
