@@ -13,5 +13,11 @@ Route::post('login', [AuthController::class, 'doLogin'])->name('do.login');
 Route::get('registration', [AuthController::class, 'registration'])->name('register');
 Route::post('registration', [AuthController::class, 'register'])->name('do.register');
 
-Route::get('dashboard', [AuthController::class, 'dashboard']);
-Route::post('logout', [AuthController::class, 'logout'])->name('logout');
+//test route with permission middleware
+Route::post('logout', [AuthController::class, 'logout'])->name('logout'); //->middleware('permission:can_logout');
+
+
+// test route with role middleware
+Route::middleware(['auth', 'role:admin,service,client'])->group(function () {
+    Route::get('dashboard', [AuthController::class, 'dashboard']);
+});
