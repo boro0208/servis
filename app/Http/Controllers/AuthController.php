@@ -43,10 +43,15 @@ class AuthController extends Controller
             'password' => 'required',
         ]);
 
-        $credentials = $request->only('email', 'password');
-        if (Auth::attempt($credentials)) {
-            return redirect()->intended('dashboard')
-                ->withSuccess('You have Successfully loggedin!!');
+        $user = User::where('email', $request->email)->first();
+
+        if ($user && Hash::check($request->password, $user->password)) {
+            if (! $user->is_approved) {
+                Auth::logout();
+                return redirect()->back()->withError('Your account is waiting on administrator approval.');
+            }
+            Auth::login($user);
+            return redirect("dashboard")->withSuccess('Great! You have Successfully loggedin');
         }
 
         return redirect("login")->withError('Oppes! Invalid credentials');
@@ -69,6 +74,10 @@ class AuthController extends Controller
         $data = $request->all();
         $user = $this->create($data);
 
+        if (! $user->is_approved) {
+            Auth::logout();
+            return redirect()->back()->withError('Your account is waiting on administrator approval.');
+        }
         Auth::login($user);
 
         return redirect("dashboard")->withSuccess('Great! You have Successfully loggedin');
