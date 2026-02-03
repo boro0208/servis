@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Services extends Model
 {
-    protected  $fillable = ['name', 'description', 'location'];
+    protected  $fillable = ['user_id', 'name', 'description', 'location'];
 
     public function user()
     {
@@ -15,6 +15,6 @@ class Services extends Model
 
     public function serviceOffers()
     {
-        return $this->hasMany(ServiceOffers::class);
+        return $this->hasMany(ServiceOffers::class, 'service_id');
     }
 }

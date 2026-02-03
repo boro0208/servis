@@ -21,6 +21,8 @@ class RoleMiddleware
                 return $next($request);
             }
         }
-        return abort(403, "Unauthorized action.");
+        return redirect()
+            ->route('dashboard')
+            ->with('error', 'You do not have permission to access this page.');
     }
 }
